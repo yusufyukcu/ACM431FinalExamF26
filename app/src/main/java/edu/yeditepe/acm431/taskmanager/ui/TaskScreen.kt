@@ -1,6 +1,7 @@
 package edu.yeditepe.acm431.taskmanager.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -85,7 +86,11 @@ fun TaskScreenContent(
                 Button(
                     onClick = {
                         // TODO Q2-1: Trim and validate taskTitle.
-                        // If it is not blank, call onAddTask(...) and clear the field.
+                        val trimmed = taskTitle.trim()
+                        if (trimmed.isNotBlank()) {
+                            onAddTask(trimmed)
+                            taskTitle = ""
+                        }
                     }
                 ) {
                     Text("Add")
@@ -97,22 +102,27 @@ fun TaskScreenContent(
             when {
                 uiState.isLoading -> {
                     // TODO Q5-1: Display a CircularProgressIndicator.
-                }
 
-                uiState.tasks.isEmpty() -> {
                     // TODO Q5-2: Display a helpful message that there are no tasks.
+
+                        Text(text = "There are no tasks")
+                    }
                 }
 
-                else -> {
+
                     // TODO Q1-1: Display uiState.tasks in a LazyColumn.
                     // Reuse TaskItem for every row.
                     // TODO Q2-2: Pass a callback that calls
                     // onTaskCompletionChange(task.id, newCompletionValue).
+
+
+                        }
+                    }
                 }
-            }
-        }
-    }
-}
+
+
+
+
 
 @Preview(showBackground = true, name = "Task Manager - Sample Tasks")
 @Composable

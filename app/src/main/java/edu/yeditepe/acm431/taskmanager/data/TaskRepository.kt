@@ -3,7 +3,7 @@ package edu.yeditepe.acm431.taskmanager.data
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.update
 
 /**
  * In-memory repository.
@@ -29,7 +29,7 @@ class TaskRepository {
     fun observeTasks(): Flow<List<Task>> {
         // TODO Q4-1: Return the task stream as a read-only Flow.
         // Hint: use _tasks.asStateFlow().
-        return flowOf(initialTasks)
+        return _tasks.asStateFlow()
     }
 
     /**
@@ -39,6 +39,10 @@ class TaskRepository {
         // TODO Q3-1: Create a Task with a unique id and append it to _tasks.value.
         // Suggested description: "No description provided."
         // Do not replace the entire existing list.
+        _tasks.update { currentTasks ->
+            val newId = (currentTasks.maxOfOrNull { it.id } ?: 0) + 1
+            currentTasks + Task(id = newId, title = title, description = "No description provided.")
+        }
     }
 
     /**
@@ -47,5 +51,10 @@ class TaskRepository {
     suspend fun updateTaskCompletion(taskId: Int, isCompleted: Boolean) {
         // TODO Q3-2: Update only the task whose id matches taskId.
         // Keep all other task properties and list entries unchanged.
+        _tasks.update { currentTasks -> currentTasks.map { task ->
+                if (task.id == taskId) { task.copy(isCompleted = isCompleted)
+                } else { task }
+            }
+        }
     }
 }
